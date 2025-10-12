@@ -1,0 +1,37 @@
+{
+  "drones": [
+    {
+      "id": 0,
+      "type": "friendly",
+      "position": [1.0, 0.0, 0.5],
+      "orientation": [0.7071, 0.7071, 0.0, 0.0],
+      "velocity": [0.0, 0.0, 0.0],
+      "target_position": [1.0, 0.0, 0.5],
+      "target_orientation": [0.7071, 0.7071, 0.0, 0.0],
+      "camera_params": [90.0, -90.0, 0.0, 0.0],
+      "max_velocity": 2.0
+    },
+    {
+      "id": 1,
+      "type": "friendly",
+      "position": [2.0, 0.0, 0.5],
+      "orientation": [0.7071, 0.7071, 0.0, 0.0],
+      "velocity": [0.0, 0.0, 0.0],
+      "target_position": [2.0, 0.0, 0.5],
+      "target_orientation": [0.7071, 0.7071, 0.0, 0.0],
+      "camera_params": [90.0, -90.0, 0.0, 0.0],
+      "max_velocity": 2.0
+    },
+    {
+      "id": 2,
+      "type": "hostile",
+      "position": [0.0, 2.0, 0.5],
+      "orientation": [0.7071, 0.7071, 0.0, 0.0],
+      "velocity": [0.0, 0.0, 0.0],
+      "target_position": [0.0, 2.0, 0.5],
+      "target_orientation": [0.7071, 0.7071, 0.0, 0.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 1.5
+    }
+  ]
+}

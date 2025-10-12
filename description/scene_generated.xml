@@ -69,17 +69,19 @@
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
     <texture type="2d" file="X2_lowpoly_texture_SpinningProps_1024.png"/>
     <material name="phong3SG" texture="X2_lowpoly_texture_SpinningProps_1024"/>
+    <material name="friendly_material" rgba="0.2 0.8 0.3 1"/>
+    <material name="hostile_material" rgba="0.9 0.2 0.2 1"/>
     <material name="invisible" rgba="0 0 0 0"/>
     <mesh file="X2_lowpoly.obj" scale="0.01 0.01 0.01"/>
   </asset>
   <worldbody>
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
-    <light name="spotlight_0" mode="targetbodycom" target="x2_0" pos="1.0 -1.0 2"/>
-    <body name="x2_0" pos="1.0 0.0 0" quat="0.7071 0.7071 0 0" childclass="x2_0" mocap="true">
-      <camera name="cam0" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90.0"/>
+    <light name="spotlight_0" mode="targetbodycom" target="x2_0" pos="-3.0 -1.0 2.5"/>
+    <body name="x2_0" pos="-3.0 0.0 0.5" quat="0.7071 0.7071 0 0" childclass="x2_0" mocap="true">
+      <camera name="cam0" pos="0.2 0 0.04" xyaxes="0.000000 -1.000000 0.000000 0.000000 0.000000 1.000000" mode="fixed" fovy="60.0"/>
       <site name="imu_0" pos="0 0 .02"/>
-      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_0" quat="1 0 0 0"/>
+      <geom material="hostile_material" mesh="X2_lowpoly" class="visual_0" quat="1 0 0 0"/>
       <geom class="collision_0" size=".06 .027 .02" pos=".04 0 .02"/>
       <geom class="collision_0" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision_0" size=".05 .027 .02" pos="-.07 0 .065"/>
@@ -94,11 +96,11 @@
       <site name="thrust3_0" pos=".14 .18 .08"/>
       <site name="thrust4_0" pos=".14 -.18 .08"/>
     </body>
-    <light name="spotlight_1" mode="targetbodycom" target="x2_1" pos="2.0 -1.0 2"/>
-    <body name="x2_1" pos="2.0 0.0 0" quat="0.7071 0.7071 0 0" childclass="x2_1" mocap="true">
+    <light name="spotlight_1" mode="targetbodycom" target="x2_1" pos="0.0 1.0 2.5"/>
+    <body name="x2_1" pos="0.0 2.0 0.5" quat="0.7071 0.7071 0 0" childclass="x2_1" mocap="true">
       <camera name="cam1" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90.0"/>
       <site name="imu_1" pos="0 0 .02"/>
-      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_1" quat="1 0 0 0"/>
+      <geom material="friendly_material" mesh="X2_lowpoly" class="visual_1" quat="1 0 0 0"/>
       <geom class="collision_1" size=".06 .027 .02" pos=".04 0 .02"/>
       <geom class="collision_1" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision_1" size=".05 .027 .02" pos="-.07 0 .065"/>
@@ -113,11 +115,11 @@
       <site name="thrust3_1" pos=".14 .18 .08"/>
       <site name="thrust4_1" pos=".14 -.18 .08"/>
     </body>
-    <light name="spotlight_2" mode="targetbodycom" target="x2_2" pos="3.0 -1.0 2"/>
-    <body name="x2_2" pos="3.0 0.0 0" quat="0.7071 0.7071 0 0" childclass="x2_2" mocap="true">
-      <camera name="cam2" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90"/>
+    <light name="spotlight_2" mode="targetbodycom" target="x2_2" pos="0.0 -3.0 2.5"/>
+    <body name="x2_2" pos="0.0 -2.0 0.5" quat="0.7071 0.7071 0 0" childclass="x2_2" mocap="true">
+      <camera name="cam2" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90.0"/>
       <site name="imu_2" pos="0 0 .02"/>
-      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_2" quat="1 0 0 0"/>
+      <geom material="friendly_material" mesh="X2_lowpoly" class="visual_2" quat="1 0 0 0"/>
       <geom class="collision_2" size=".06 .027 .02" pos=".04 0 .02"/>
       <geom class="collision_2" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision_2" size=".05 .027 .02" pos="-.07 0 .065"/>
@@ -132,11 +134,11 @@
       <site name="thrust3_2" pos=".14 .18 .08"/>
       <site name="thrust4_2" pos=".14 -.18 .08"/>
     </body>
-    <light name="spotlight_3" mode="targetbodycom" target="x2_3" pos="4.0 -1.0 2"/>
-    <body name="x2_3" pos="4.0 0.0 0" quat="0.7071 0.7071 0 0" childclass="x2_3" mocap="true">
-      <camera name="cam3" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90"/>
+    <light name="spotlight_3" mode="targetbodycom" target="x2_3" pos="0.0 -1.0 3.5"/>
+    <body name="x2_3" pos="0.0 0.0 1.5" quat="0.7071 0.7071 0 0" childclass="x2_3" mocap="true">
+      <camera name="cam3" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90.0"/>
       <site name="imu_3" pos="0 0 .02"/>
-      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_3" quat="1 0 0 0"/>
+      <geom material="friendly_material" mesh="X2_lowpoly" class="visual_3" quat="1 0 0 0"/>
       <geom class="collision_3" size=".06 .027 .02" pos=".04 0 .02"/>
       <geom class="collision_3" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision_3" size=".05 .027 .02" pos="-.07 0 .065"/>
