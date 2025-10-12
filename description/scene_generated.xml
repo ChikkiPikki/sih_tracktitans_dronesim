@@ -1,21 +1,15 @@
 <mujoco model="Multi-Drone Scene">
-  <compiler autolimits="true" assetdir="assets"/>
-  
-  <option timestep="0.01" density="1.225" viscosity="1.8e-5"/>
-
+  <compiler autolimits="true" assetdir="assets" angle="degree"/>
+  <option timestep="0.01" density="1.225" viscosity="1.8e-5" gravity="0 0 0"/>
   <statistic center="0 0 0.1" extent="0.6" meansize=".05"/>
-
   <visual>
     <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
     <rgba haze="0.15 0.25 0.35 1"/>
     <global azimuth="-20" elevation="-20" ellipsoidinertia="true"/>
   </visual>
-
   <default>
     <default class="x2_0">
       <geom mass="0"/>
-      <motor ctrlrange="0 13"/>
-      <mesh scale="0.01 0.01 0.01"/>
       <default class="visual_0">
         <geom group="2" type="mesh" contype="0" conaffinity="0"/>
       </default>
@@ -29,8 +23,6 @@
     </default>
     <default class="x2_1">
       <geom mass="0"/>
-      <motor ctrlrange="0 13"/>
-      <mesh scale="0.01 0.01 0.01"/>
       <default class="visual_1">
         <geom group="2" type="mesh" contype="0" conaffinity="0"/>
       </default>
@@ -44,8 +36,6 @@
     </default>
     <default class="x2_2">
       <geom mass="0"/>
-      <motor ctrlrange="0 13"/>
-      <mesh scale="0.01 0.01 0.01"/>
       <default class="visual_2">
         <geom group="2" type="mesh" contype="0" conaffinity="0"/>
       </default>
@@ -59,8 +49,6 @@
     </default>
     <default class="x2_3">
       <geom mass="0"/>
-      <motor ctrlrange="0 13"/>
-      <mesh scale="0.01 0.01 0.01"/>
       <default class="visual_3">
         <geom group="2" type="mesh" contype="0" conaffinity="0"/>
       </default>
@@ -79,27 +67,23 @@
     <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
       markrgb="0.8 0.8 0.8" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
-    
     <texture type="2d" file="X2_lowpoly_texture_SpinningProps_1024.png"/>
     <material name="phong3SG" texture="X2_lowpoly_texture_SpinningProps_1024"/>
     <material name="invisible" rgba="0 0 0 0"/>
-    <mesh file="X2_lowpoly.obj"/>
+    <mesh file="X2_lowpoly.obj" scale="0.01 0.01 0.01"/>
   </asset>
-
   <worldbody>
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
-
-    <light name="spotlight_0" mode="targetbodycom" target="x2_0" pos="1 0 2.5"/>
-    <body name="x2_0" pos="1 1 0.5" childclass="x2_0">
-      <freejoint/>
-      <camera name="cam0" pos="0 0 0.5" mode="trackcom" fovy="120" xyaxes="1 0 0 0 1 0"/>
+    <light name="spotlight_0" mode="targetbodycom" target="x2_0" pos="1.0 -1.0 2"/>
+    <body name="x2_0" pos="1.0 0.0 0" quat="0.7071 0.7071 0 0" childclass="x2_0" mocap="true">
+      <camera name="cam0" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90.0"/>
       <site name="imu_0" pos="0 0 .02"/>
-      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_0" quat="0 0 1 1"/>
+      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_0" quat="1 0 0 0"/>
       <geom class="collision_0" size=".06 .027 .02" pos=".04 0 .02"/>
       <geom class="collision_0" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision_0" size=".05 .027 .02" pos="-.07 0 .065"/>
-      <geom class="collision_0" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 1"/>
+      <geom class="collision_0" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 0"/>
       <geom name="rotor1_0" class="rotor_0" pos="-.14 -.18 .05" mass=".25"/>
       <geom name="rotor2_0" class="rotor_0" pos="-.14 .18 .05" mass=".25"/>
       <geom name="rotor3_0" class="rotor_0" pos=".14 .18 .08" mass=".25"/>
@@ -110,17 +94,15 @@
       <site name="thrust3_0" pos=".14 .18 .08"/>
       <site name="thrust4_0" pos=".14 -.18 .08"/>
     </body>
-
-    <light name="spotlight_1" mode="targetbodycom" target="x2_1" pos="1 -2 2.5"/>
-    <body name="x2_1" pos="1 -1 0.5" childclass="x2_1">
-      <freejoint/>
-      <camera name="cam1" pos="0 0 0.5" mode="trackcom" fovy="70" xyaxes="1 0 0 0 1 0"/>
+    <light name="spotlight_1" mode="targetbodycom" target="x2_1" pos="2.0 -1.0 2"/>
+    <body name="x2_1" pos="2.0 0.0 0" quat="0.7071 0.7071 0 0" childclass="x2_1" mocap="true">
+      <camera name="cam1" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90.0"/>
       <site name="imu_1" pos="0 0 .02"/>
-      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_1" quat="0 0 1 1"/>
+      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_1" quat="1 0 0 0"/>
       <geom class="collision_1" size=".06 .027 .02" pos=".04 0 .02"/>
       <geom class="collision_1" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision_1" size=".05 .027 .02" pos="-.07 0 .065"/>
-      <geom class="collision_1" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 1"/>
+      <geom class="collision_1" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 0"/>
       <geom name="rotor1_1" class="rotor_1" pos="-.14 -.18 .05" mass=".25"/>
       <geom name="rotor2_1" class="rotor_1" pos="-.14 .18 .05" mass=".25"/>
       <geom name="rotor3_1" class="rotor_1" pos=".14 .18 .08" mass=".25"/>
@@ -131,17 +113,15 @@
       <site name="thrust3_1" pos=".14 .18 .08"/>
       <site name="thrust4_1" pos=".14 -.18 .08"/>
     </body>
-
-    <light name="spotlight_2" mode="targetbodycom" target="x2_2" pos="-1 -2 2.5"/>
-    <body name="x2_2" pos="-1 -1 0.5" childclass="x2_2">
-      <freejoint/>
-      <camera name="cam2" pos="0 0 0.5" mode="trackcom" fovy="70" xyaxes="1 0 0 0 1 0"/>
+    <light name="spotlight_2" mode="targetbodycom" target="x2_2" pos="3.0 -1.0 2"/>
+    <body name="x2_2" pos="3.0 0.0 0" quat="0.7071 0.7071 0 0" childclass="x2_2" mocap="true">
+      <camera name="cam2" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90"/>
       <site name="imu_2" pos="0 0 .02"/>
-      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_2" quat="0 0 1 1"/>
+      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_2" quat="1 0 0 0"/>
       <geom class="collision_2" size=".06 .027 .02" pos=".04 0 .02"/>
       <geom class="collision_2" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision_2" size=".05 .027 .02" pos="-.07 0 .065"/>
-      <geom class="collision_2" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 1"/>
+      <geom class="collision_2" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 0"/>
       <geom name="rotor1_2" class="rotor_2" pos="-.14 -.18 .05" mass=".25"/>
       <geom name="rotor2_2" class="rotor_2" pos="-.14 .18 .05" mass=".25"/>
       <geom name="rotor3_2" class="rotor_2" pos=".14 .18 .08" mass=".25"/>
@@ -152,17 +132,15 @@
       <site name="thrust3_2" pos=".14 .18 .08"/>
       <site name="thrust4_2" pos=".14 -.18 .08"/>
     </body>
-
-    <light name="spotlight_3" mode="targetbodycom" target="x2_3" pos="-1 0 2.5"/>
-    <body name="x2_3" pos="-1 1 0.5" childclass="x2_3">
-      <freejoint/>
-      <camera name="cam3" pos="0 0 0.5" mode="trackcom" fovy="70" xyaxes="1 0 0 0 1 0"/>
+    <light name="spotlight_3" mode="targetbodycom" target="x2_3" pos="4.0 -1.0 2"/>
+    <body name="x2_3" pos="4.0 0.0 0" quat="0.7071 0.7071 0 0" childclass="x2_3" mocap="true">
+      <camera name="cam3" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="90"/>
       <site name="imu_3" pos="0 0 .02"/>
-      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_3" quat="0 0 1 1"/>
+      <geom material="phong3SG" mesh="X2_lowpoly" class="visual_3" quat="1 0 0 0"/>
       <geom class="collision_3" size=".06 .027 .02" pos=".04 0 .02"/>
       <geom class="collision_3" size=".06 .027 .02" pos=".04 0 .06"/>
       <geom class="collision_3" size=".05 .027 .02" pos="-.07 0 .065"/>
-      <geom class="collision_3" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 1"/>
+      <geom class="collision_3" size=".023 .017 .01" pos="-.137 .008 .065" quat="1 0 0 0"/>
       <geom name="rotor1_3" class="rotor_3" pos="-.14 -.18 .05" mass=".25"/>
       <geom name="rotor2_3" class="rotor_3" pos="-.14 .18 .05" mass=".25"/>
       <geom name="rotor3_3" class="rotor_3" pos=".14 .18 .08" mass=".25"/>
@@ -173,27 +151,7 @@
       <site name="thrust3_3" pos=".14 .18 .08"/>
       <site name="thrust4_3" pos=".14 -.18 .08"/>
     </body>
-
   </worldbody>
-
-  <actuator>
-    <motor class="x2_0" name="thrust1_0" site="thrust1_0" gear="0 0 1 0 0 -.0201"/>
-    <motor class="x2_0" name="thrust2_0" site="thrust2_0" gear="0 0 1 0 0  .0201"/>
-    <motor class="x2_0" name="thrust3_0" site="thrust3_0" gear="0 0 1 0 0  .0201"/>
-    <motor class="x2_0" name="thrust4_0" site="thrust4_0" gear="0 0 1 0 0 -.0201"/>
-    <motor class="x2_1" name="thrust1_1" site="thrust1_1" gear="0 0 1 0 0 -.0201"/>
-    <motor class="x2_1" name="thrust2_1" site="thrust2_1" gear="0 0 1 0 0  .0201"/>
-    <motor class="x2_1" name="thrust3_1" site="thrust3_1" gear="0 0 1 0 0  .0201"/>
-    <motor class="x2_1" name="thrust4_1" site="thrust4_1" gear="0 0 1 0 0 -.0201"/>
-    <motor class="x2_2" name="thrust1_2" site="thrust1_2" gear="0 0 1 0 0 -.0201"/>
-    <motor class="x2_2" name="thrust2_2" site="thrust2_2" gear="0 0 1 0 0  .0201"/>
-    <motor class="x2_2" name="thrust3_2" site="thrust3_2" gear="0 0 1 0 0  .0201"/>
-    <motor class="x2_2" name="thrust4_2" site="thrust4_2" gear="0 0 1 0 0 -.0201"/>
-    <motor class="x2_3" name="thrust1_3" site="thrust1_3" gear="0 0 1 0 0 -.0201"/>
-    <motor class="x2_3" name="thrust2_3" site="thrust2_3" gear="0 0 1 0 0  .0201"/>
-    <motor class="x2_3" name="thrust3_3" site="thrust3_3" gear="0 0 1 0 0  .0201"/>
-    <motor class="x2_3" name="thrust4_3" site="thrust4_3" gear="0 0 1 0 0 -.0201"/>
-  </actuator>
 
   <sensor>
     <gyro name="body_gyro_0" site="imu_0"/>
