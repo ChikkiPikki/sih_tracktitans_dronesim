@@ -30,7 +30,7 @@
       "velocity": [0.0, 0.0, 0.0],
       "target_position": [0.0, 2.0, 0.5],
       "target_orientation": [0.7071, 0.7071, 0.0, 0.0],
-      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "camera_params": [60.0, -90.0, 0.0, 0.0],
       "max_velocity": 1.5
     }
   ]

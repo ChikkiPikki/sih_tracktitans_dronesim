@@ -4,10 +4,10 @@ Example API Control Script
 This script demonstrates how to control drones using the REST API.
 
 Make sure the simulation is running before executing this script:
-    python simulate_refactored.py --scenario hostile_patrol
+    python simulate.py --scenario hostile_patrol
 
 Then run this script:
-    python example_api_control.py
+    python examples/example_api_control.py
 
 Author: SIH Track Titans
 Date: 2025

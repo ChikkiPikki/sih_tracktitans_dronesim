@@ -23,8 +23,8 @@ import requests
 import logging
 from abc import ABC, abstractmethod
 
-from drone_types import Drone, DroneType, DroneManager
-from video_client import VideoClient, VideoStream
+from src.drone_types import Drone, DroneType, DroneManager
+from src.video_client import VideoClient, VideoStream
 
 logger = logging.getLogger(__name__)
 

@@ -14,7 +14,7 @@ pip install -r requirements.txt
 Run the hostile patrol scenario where a hostile drone patrols back and forth while friendly drones observe:
 
 ```bash
-python simulate_refactored.py --scenario hostile_patrol
+python simulate.py --scenario hostile_patrol
 ```
 
 ### Option 2: GUI Configuration
@@ -22,7 +22,7 @@ python simulate_refactored.py --scenario hostile_patrol
 Launch the GUI to configure drones manually:
 
 ```bash
-python simulate_refactored.py --gui
+python simulate.py --gui
 ```
 
 In the GUI:
@@ -35,7 +35,7 @@ In the GUI:
 Use a pre-configured setup:
 
 ```bash
-python simulate_refactored.py --config config_new.json
+python simulate.py --config config/config_new.json
 ```
 
 ## Accessing the Web Interface
@@ -46,7 +46,7 @@ Once the simulation is running, open your browser and go to:
 http://localhost:5000
 ```
 
-**Note:** The file `drone_control_new.html` is automatically served. This is the enhanced modern UI.
+**Note:** The enhanced modern UI is automatically served from `web/drone_control_new.html`.
 
 ### Web Interface Features:
 - View all drones with live camera feeds
@@ -63,7 +63,7 @@ http://localhost:5000
 Run the example API control script:
 
 ```bash
-python example_api_control.py
+python examples/example_api_control.py
 ```
 
 This demonstrates:
@@ -97,7 +97,7 @@ requests.post('http://localhost:5000/api/drones/add',
 Run the example RL agent script:
 
 ```bash
-python example_rl_agent.py
+python examples/example_rl_agent.py
 ```
 
 This demonstrates:
@@ -110,23 +110,23 @@ This demonstrates:
 List all available scenarios:
 
 ```bash
-python simulate_refactored.py --list-scenarios
+python simulate.py --list-scenarios
 ```
 
 Run a specific scenario:
 
 ```bash
 # Hostile drone patrols while friendly drones observe
-python simulate_refactored.py --scenario hostile_patrol
+python simulate.py --scenario hostile_patrol
 
 # Friendly drones maintain formation
-python simulate_refactored.py --scenario formation_flight
+python simulate.py --scenario formation_flight
 
 # Friendly drones intercept hostile drone
-python simulate_refactored.py --scenario interception
+python simulate.py --scenario interception
 
 # Friendly drones perform surveillance
-python simulate_refactored.py --scenario surveillance
+python simulate.py --scenario surveillance
 ```
 
 ## Configuration Files
@@ -201,30 +201,39 @@ python simulate_refactored.py --scenario surveillance
 
 ## Next Steps
 
-1. **Implement RL Algorithm**: Edit `rl_agent.py` to add your RL algorithm
-2. **Create Custom Scenarios**: Add new scenarios in `test_scenarios.py`
-3. **Modify Drone Behavior**: Edit `drone_types.py` to change physics
-4. **Enhance Web UI**: Modify `drone_control_new.html` for custom controls
+1. **Implement RL Algorithm**: Edit `src/rl_agent.py` to add your RL algorithm
+2. **Create Custom Scenarios**: Add new scenarios in `src/test_scenarios.py`
+3. **Modify Drone Behavior**: Edit `src/drone_types.py` to change physics
+4. **Enhance Web UI**: Modify `web/drone_control_new.html` for custom controls
 
 ## File Structure
 
 ```
 simulations/
-├── simulate_refactored.py      # Main simulation (USE THIS)
-├── drone_types.py              # Drone classes
-├── api_server.py               # REST API
-├── rl_agent.py                 # RL agent interface
-├── test_scenarios.py           # Test scenarios
-├── config_new.json             # Example config
-├── test_scenario.json          # Example scenario
-├── drone_control_new.html      # Enhanced web GUI
-├── example_api_control.py      # API examples
-├── example_rl_agent.py         # RL agent examples
-└── README_REFACTORED.md        # Full documentation
+├── simulate.py                 # Main simulation (USE THIS)
+├── requirements.txt            # Dependencies
+├── src/                        # Core modules
+│   ├── drone_types.py          # Drone classes
+│   ├── api_server.py           # REST API
+│   ├── rl_agent.py             # RL agent interface
+│   ├── video_client.py         # Video access
+│   └── test_scenarios.py       # Test scenarios
+├── examples/                   # Example scripts
+│   ├── example_api_control.py
+│   ├── example_rl_agent.py
+│   └── example_video_rl.py
+├── config/                     # Configuration files
+│   ├── config_new.json
+│   └── test_scenario.json
+├── web/                        # Web interface
+│   └── drone_control_new.html
+├── docs/                       # Documentation
+│   └── ...
+└── description/                # MuJoCo scene files
 ```
 
 ## Support
 
-For detailed documentation, see `README_REFACTORED.md`
+For detailed documentation, see `docs/README_REFACTORED.md`
 
 For issues or questions, refer to the inline comments in the code files.

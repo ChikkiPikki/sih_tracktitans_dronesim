@@ -7,20 +7,24 @@ The video access is completely abstracted - just call get_video_frame() or
 get_observation_with_video() to get frames along with drone states.
 
 Make sure the simulation is running:
-    python simulate_refactored.py --scenario hostile_patrol
+    python simulate.py --scenario hostile_patrol
 
 Then run this script:
-    python example_video_rl.py
+    python examples/example_video_rl.py
 
 Author: SIH Track Titans
 Date: 2025
 """
 
+import sys
+import os
+# Add parent directory to path to allow imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 import numpy as np
 import cv2
 import time
-from rl_agent import RLAgentInterface
-
+from src.rl_agent import RLAgentInterface
 
 class VisionBasedAgent(RLAgentInterface):
     """
@@ -161,7 +165,7 @@ def example_1_basic_video_access():
     print("\n=== Example 1: Basic Video Access ===")
     print("Getting video frames from drones...\n")
     
-    from rl_agent import DummyRLAgent
+    from src.rl_agent import DummyRLAgent
     agent = DummyRLAgent()
     
     # Get observation
@@ -192,7 +196,7 @@ def example_2_preprocessed_frames():
     print("\n=== Example 2: Preprocessed Frames ===")
     print("Getting preprocessed frames (resized, normalized)...\n")
     
-    from rl_agent import DummyRLAgent
+    from src.rl_agent import DummyRLAgent
     agent = DummyRLAgent()
     
     observation = agent.get_observation()
@@ -224,7 +228,7 @@ def example_3_observation_with_video():
     print("\n=== Example 3: Observation with Video ===")
     print("Getting combined observation (states + video)...\n")
     
-    from rl_agent import DummyRLAgent
+    from src.rl_agent import DummyRLAgent
     agent = DummyRLAgent()
     
     # Get observation with video
@@ -284,7 +288,7 @@ def example_5_save_video_frames():
     print("\n=== Example 5: Save Video Frames ===")
     print("Saving video frames to disk...\n")
     
-    from rl_agent import DummyRLAgent
+    from src.rl_agent import DummyRLAgent
     import os
     
     agent = DummyRLAgent()
@@ -316,7 +320,7 @@ def example_6_frame_analysis():
     print("\n=== Example 6: Frame Analysis ===")
     print("Analyzing video frames for objects...\n")
     
-    from rl_agent import DummyRLAgent
+    from src.rl_agent import DummyRLAgent
     agent = DummyRLAgent()
     
     observation = agent.get_observation()
@@ -357,12 +361,12 @@ def main():
     print("RL Agent Video Access Examples")
     print("=" * 60)
     print("\nMake sure the simulation is running at http://localhost:5000")
-    print("Recommended: python simulate_refactored.py --scenario hostile_patrol")
+    print("Recommended: python simulate.py --scenario hostile_patrol")
     print("Press Ctrl+C to stop at any time\n")
     
     try:
         # Test connection
-        from rl_agent import DummyRLAgent
+        from src.rl_agent import DummyRLAgent
         test_agent = DummyRLAgent()
         observation = test_agent.get_observation()
         

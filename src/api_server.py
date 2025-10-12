@@ -72,7 +72,7 @@ class APIServer:
         self.lock = threading.Lock()
         
         # Flask app setup
-        self.app = Flask(__name__, static_folder='.')
+        self.app = Flask(__name__, static_folder='../web')
         CORS(self.app)
         
         # WebRTC setup
@@ -93,7 +93,7 @@ class APIServer:
         # Web GUI
         @self.app.route('/')
         def serve_gui():
-            return self.app.send_static_file('drone_control.html')
+            return self.app.send_static_file('drone_control_new.html')
         
         # Drone information endpoints
         @self.app.route('/api/drones', methods=['GET'])
@@ -194,7 +194,7 @@ class APIServer:
             """Add a new drone to the simulation"""
             try:
                 data = request.json
-                from drone_types import Drone, DroneType
+                from src.drone_types import Drone, DroneType
                 
                 drone_id = len(self.drone_manager.drones)
                 drone_type = DroneType(data.get('type', 'friendly'))

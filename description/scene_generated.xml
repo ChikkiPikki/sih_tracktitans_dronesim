@@ -79,7 +79,7 @@
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
     <light name="spotlight_0" mode="targetbodycom" target="x2_0" pos="-3.0 -1.0 2.5"/>
     <body name="x2_0" pos="-3.0 0.0 0.5" quat="0.7071 0.7071 0 0" childclass="x2_0" mocap="true">
-      <camera name="cam0" pos="0.2 0 0.04" xyaxes="0.000000 -1.000000 0.000000 0.000000 0.000000 1.000000" mode="fixed" fovy="60.0"/>
+      <camera name="cam0" pos="0.2 0 0.04" xyaxes="0.000000 -0.000000 1.000000 0.000000 1.000000 0.000000" mode="fixed" fovy="60.0"/>
       <site name="imu_0" pos="0 0 .02"/>
       <geom material="hostile_material" mesh="X2_lowpoly" class="visual_0" quat="1 0 0 0"/>
       <geom class="collision_0" size=".06 .027 .02" pos=".04 0 .02"/>

@@ -4,18 +4,23 @@ Example RL Agent Usage
 This script demonstrates how to use the RL agent interface to control drones.
 
 Make sure the simulation is running before executing this script:
-    python simulate_refactored.py --scenario hostile_patrol
+    python simulate.py --scenario hostile_patrol
 
 Then run this script:
-    python example_rl_agent.py
+    python examples/example_rl_agent.py
 
 Author: SIH Track Titans
 Date: 2025
 """
 
+import sys
+import os
+# Add parent directory to path to allow imports
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 import numpy as np
 import time
-from rl_agent import RLAgentInterface
+from src.rl_agent import RLAgentInterface
 
 
 class SimpleTrackingAgent(RLAgentInterface):
@@ -338,18 +343,18 @@ def main():
     print("RL Agent Examples")
     print("=" * 60)
     print("\nMake sure the simulation is running at http://localhost:5000")
-    print("Recommended: python simulate_refactored.py --scenario hostile_patrol")
+    print("Recommended: python simulate.py --scenario hostile_patrol")
     print("Press Ctrl+C to stop at any time\n")
     
     try:
         # Test connection
-        from rl_agent import DummyRLAgent
+        from src.rl_agent import DummyRLAgent
         test_agent = DummyRLAgent()
         observation = test_agent.get_observation()
         
         if observation is None:
             print("Error: Cannot connect to simulation API")
-            print("Start the simulation with: python simulate_refactored.py --scenario hostile_patrol")
+            print("Start the simulation with: python simulate.py --scenario hostile_patrol")
             return
         
         print(f"Connected! Found {len(observation['friendly_drones'])} friendly and "
