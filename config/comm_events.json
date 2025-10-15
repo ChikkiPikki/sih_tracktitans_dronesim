@@ -1,0 +1,28 @@
+{
+  "description": "Communication failure events configuration",
+  "events": [
+    {
+      "start_time": 10.0,
+      "duration": 5.0,
+      "failure_type": "scheduled",
+      "affected_drones": [0, 1],
+      "description": "Scheduled comm failure for drones 0 and 1"
+    },
+    {
+      "start_time": 30.0,
+      "duration": 10.0,
+      "failure_type": "spatial",
+      "affected_drones": [2],
+      "spread_radius": 20.0,
+      "failure_percent": 0.8,
+      "description": "Spatial failure centered on drone 2, 20m radius, 80% link failure"
+    },
+    {
+      "start_time": 60.0,
+      "duration": 15.0,
+      "failure_type": "node_failure",
+      "affected_drones": [3],
+      "description": "Complete node failure for drone 3"
+    }
+  ]
+}

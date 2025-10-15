@@ -1,0 +1,93 @@
+{
+  "description": "Extended drone agent configurations",
+  "agent_profiles": {
+    "scout": {
+      "parameters": {
+        "mass": 0.8,
+        "max_velocity": 3.0,
+        "max_acceleration": 6.0,
+        "comm_range": 60.0,
+        "comm_power": 0.8
+      },
+      "sensors": {
+        "camera_fov": 90.0,
+        "camera_resolution": [640, 480],
+        "has_lidar": false,
+        "gps_accuracy": 0.3,
+        "has_obstacle_avoidance": true
+      },
+      "energy": {
+        "battery_capacity": 4000.0,
+        "battery_voltage": 11.1,
+        "hover_power": 40.0,
+        "cruise_power": 35.0,
+        "max_power": 80.0
+      },
+      "behavior": {
+        "aggression": 0.2,
+        "caution": 0.8,
+        "cooperation": 0.9,
+        "autonomy": 0.7
+      }
+    },
+    "interceptor": {
+      "parameters": {
+        "mass": 1.2,
+        "max_velocity": 4.0,
+        "max_acceleration": 8.0,
+        "comm_range": 50.0,
+        "comm_power": 1.2
+      },
+      "sensors": {
+        "camera_fov": 60.0,
+        "camera_resolution": [640, 480],
+        "has_lidar": true,
+        "lidar_range": 30.0,
+        "gps_accuracy": 0.5,
+        "has_obstacle_avoidance": true
+      },
+      "energy": {
+        "battery_capacity": 6000.0,
+        "battery_voltage": 14.8,
+        "hover_power": 60.0,
+        "cruise_power": 50.0,
+        "max_power": 120.0
+      },
+      "behavior": {
+        "aggression": 0.9,
+        "caution": 0.3,
+        "cooperation": 0.7,
+        "autonomy": 0.5
+      }
+    },
+    "surveillance": {
+      "parameters": {
+        "mass": 1.0,
+        "max_velocity": 2.0,
+        "max_acceleration": 4.0,
+        "comm_range": 70.0,
+        "comm_power": 1.5
+      },
+      "sensors": {
+        "camera_fov": 120.0,
+        "camera_resolution": [1280, 720],
+        "has_lidar": false,
+        "gps_accuracy": 0.2,
+        "has_obstacle_avoidance": false
+      },
+      "energy": {
+        "battery_capacity": 8000.0,
+        "battery_voltage": 11.1,
+        "hover_power": 45.0,
+        "cruise_power": 38.0,
+        "max_power": 90.0
+      },
+      "behavior": {
+        "aggression": 0.1,
+        "caution": 0.9,
+        "cooperation": 0.8,
+        "autonomy": 0.4
+      }
+    }
+  }
+}

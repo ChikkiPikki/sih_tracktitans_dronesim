@@ -10,6 +10,8 @@ Farama-Notifications==0.0.4
 filelock==3.20.0
 Flask==3.0.3
 Flask-CORS==4.0.1
+Flask-SocketIO==5.3.6
+python-socketio==5.11.0
 fonttools==4.60.1
 fsspec==2025.9.0
 glfw==2.10.0
@@ -42,3 +44,6 @@ typing_extensions==4.15.0
 tzdata==2025.2
 Werkzeug==3.0.3
 zipp==3.23.0
+dearpygui==1.11.1
+PyQt6==6.7.0
+pyqtgraph==0.13.7

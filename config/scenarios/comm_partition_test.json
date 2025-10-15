@@ -1,0 +1,64 @@
+{
+  "scenario_name": "comm_partition_test",
+  "description": "Test communication partition and subswarm formation/merge",
+  "duration": 90.0,
+  "drones": [
+    {
+      "id": 0,
+      "type": "friendly",
+      "profile": "scout",
+      "position": [0.0, 0.0, 1.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 2.5
+    },
+    {
+      "id": 1,
+      "type": "friendly",
+      "profile": "scout",
+      "position": [5.0, 0.0, 1.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 2.5
+    },
+    {
+      "id": 2,
+      "type": "friendly",
+      "profile": "scout",
+      "position": [10.0, 0.0, 1.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 2.5
+    },
+    {
+      "id": 3,
+      "type": "friendly",
+      "profile": "scout",
+      "position": [15.0, 0.0, 1.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 2.5
+    }
+  ],
+  "ground_assets": [],
+  "communication": {
+    "max_comm_range": 8.0,
+    "failure_prob_per_second": 0.0,
+    "failure_duration_mean": 10.0,
+    "failure_duration_std": 2.0,
+    "comm_latency_mean": 10.0,
+    "comm_latency_std": 3.0
+  },
+  "comm_events": [
+    {
+      "start_time": 20.0,
+      "duration": 30.0,
+      "failure_type": "scheduled",
+      "affected_drones": [1, 2],
+      "description": "Partition network into two subswarms"
+    },
+    {
+      "start_time": 70.0,
+      "duration": 5.0,
+      "failure_type": "scheduled",
+      "affected_drones": [0, 1, 2, 3],
+      "description": "Brief full network failure"
+    }
+  ]
+}

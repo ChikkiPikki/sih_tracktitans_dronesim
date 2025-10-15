@@ -1,0 +1,75 @@
+{
+  "scenario_name": "static_base_defense",
+  "description": "Defend static ground bases from hostile drone intrusion",
+  "duration": 120.0,
+  "drones": [
+    {
+      "id": 0,
+      "type": "friendly",
+      "profile": "interceptor",
+      "position": [10.0, 10.0, 1.0],
+      "camera_params": [60.0, -45.0, 0.0, 0.0],
+      "max_velocity": 3.5
+    },
+    {
+      "id": 1,
+      "type": "friendly",
+      "profile": "interceptor",
+      "position": [10.0, -10.0, 1.0],
+      "camera_params": [60.0, -45.0, 0.0, 0.0],
+      "max_velocity": 3.5
+    },
+    {
+      "id": 2,
+      "type": "friendly",
+      "profile": "surveillance",
+      "position": [0.0, 0.0, 2.5],
+      "camera_params": [90.0, -90.0, 0.0, 0.0],
+      "max_velocity": 2.0
+    },
+    {
+      "id": 3,
+      "type": "hostile",
+      "profile": "scout",
+      "position": [-30.0, 0.0, 0.8],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 2.5
+    }
+  ],
+  "ground_assets": [
+    {
+      "asset_id": "base_alpha",
+      "type": "HQ",
+      "position": [12.5, -7.2, 0.0],
+      "box_size": [3.0, 3.0, 1.5],
+      "protected_radius": 40.0,
+      "color": [0.2, 0.6, 0.9, 0.5]
+    },
+    {
+      "asset_id": "base_beta",
+      "type": "base",
+      "position": [8.0, 15.0, 0.0],
+      "box_size": [2.5, 2.5, 1.2],
+      "protected_radius": 30.0,
+      "color": [0.3, 0.7, 0.4, 0.5]
+    }
+  ],
+  "communication": {
+    "max_comm_range": 50.0,
+    "failure_prob_per_second": 0.02,
+    "failure_duration_mean": 5.0,
+    "failure_duration_std": 2.0,
+    "comm_latency_mean": 15.0,
+    "comm_latency_std": 5.0
+  },
+  "comm_events": [
+    {
+      "start_time": 30.0,
+      "duration": 10.0,
+      "failure_type": "spatial",
+      "affected_drones": [0],
+      "spread_radius": 25.0,
+      "failure_percent": 0.7
+    }
+  ]
+}

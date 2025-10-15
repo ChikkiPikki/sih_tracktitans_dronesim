@@ -1,0 +1,23 @@
+{
+  "run_id": "20251015_173645",
+  "total_timesteps": 157,
+  "simulation_duration": 9.469999999999843,
+  "total_events": 0,
+  "event_counts": {},
+  "avg_comm_uptime": 93.73673036093419,
+  "min_comm_uptime": 66.66666666666666,
+  "avg_num_subswarms": 1.0,
+  "max_num_subswarms": 1,
+  "final_stats": {
+    "hostile_interceptions": 0,
+    "asset_intrusions": 0,
+    "total_distance_traveled": 0.0,
+    "energy_consumed": 0.0,
+    "avg_comm_uptime": 93.73673036093419,
+    "min_comm_uptime": 66.66666666666666,
+    "max_comm_uptime": 100.0,
+    "avg_subswarm_size": 4.0,
+    "max_subswarm_size": 4.0,
+    "wall_time_seconds": 177.88470578193665
+  }
+}

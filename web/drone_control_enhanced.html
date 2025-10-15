@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Drone Swarm Control - Network Visualization</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for metrics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Socket.IO for real-time updates -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    
+    <!-- D3.js for network graph -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    
+    <style>
+        .network-graph {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: #f9fafb;
+        }
+        
+        .node {
+            cursor: pointer;
+        }
+        
+        .node-friendly {
+            fill: #10b981;
+            stroke: #059669;
+        }
+        
+        .node-hostile {
+            fill: #ef4444;
+            stroke: #dc2626;
+        }
+        
+        .link {
+            stroke: #6b7280;
+            stroke-opacity: 0.6;
+        }
+        
+        .link-failed {
+            stroke: #ef4444;
+            stroke-dasharray: 5,5;
+        }
+        
+        .subswarm-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-6">
+        <!-- Header -->
+        <header class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-4xl font-bold text-indigo-600">Enhanced Drone Swarm Control</h1>
+                    <p class="text-gray-600 mt-2">Real-time Network Visualization & Telemetry</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="connectBtn" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+                        Connect
+                    </button>
+                    <button id="disconnectBtn" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-semibold transition" disabled>
+                        Disconnect
+                    </button>
+                </div>
+            </div>
+            <div id="connectionStatus" class="mt-4 text-sm">
+                <span class="inline-block w-3 h-3 rounded-full bg-gray-400 mr-2"></span>
+                <span class="text-gray-600">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column: Network Graph -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Communication Network Graph</h2>
+                    <div class="mb-4 flex gap-4 text-sm">
+                        <div>
+                            <span class="inline-block w-4 h-4 rounded-full bg-green-500 mr-1"></span>
+                            <span>Friendly</span>
+                        </div>
+                        <div>
+                            <span class="inline-block w-4 h-4 rounded-full bg-red-500 mr-1"></span>
+                            <span>Hostile</span>
+                        </div>
+                        <div>
+                            <span class="inline-block w-8 h-1 bg-gray-600 mr-1"></span>
+                            <span>Active Link</span>
+                        </div>
+                        <div>
+                            <span class="inline-block w-8 h-1 bg-red-500 mr-1" style="border-top: 2px dashed;"></span>
+                            <span>Failed Link</span>
+                        </div>
+                    </div>
+                    <svg id="networkGraph" class="network-graph w-full" height="500"></svg>
+                </div>
+
+                <!-- Metrics Charts -->
+                <div class="grid grid-cols-2 gap-6 mt-6">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Communication Uptime</h3>
+                        <canvas id="commUptimeChart"></canvas>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Subswarm Count</h3>
+                        <canvas id="subswarmChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Stats & Controls -->
+            <div class="space-y-6">
+                <!-- Network Stats -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Network Statistics</h2>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Active Links:</span>
+                            <span id="activeLinksStat" class="font-bold text-green-600">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Failed Links:</span>
+                            <span id="failedLinksStat" class="font-bold text-red-600">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Uptime:</span>
+                            <span id="uptimeStat" class="font-bold text-blue-600">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Avg Latency:</span>
+                            <span id="latencyStat" class="font-bold">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subswarm Stats -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Subswarms</h2>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Count:</span>
+                            <span id="subswarmCountStat" class="font-bold text-indigo-600">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Avg Size:</span>
+                            <span id="avgSubswarmSizeStat" class="font-bold">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Largest:</span>
+                            <span id="largestSubswarmStat" class="font-bold">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Total Merges:</span>
+                            <span id="totalMergesStat" class="font-bold text-green-600">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Total Splits:</span>
+                            <span id="totalSplitsStat" class="font-bold text-orange-600">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drone List -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Active Drones</h2>
+                    <div id="droneList" class="space-y-2 max-h-96 overflow-y-auto">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Asset Stats -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Ground Assets</h2>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Total Assets:</span>
+                            <span id="totalAssetsStat" class="font-bold">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Unattended:</span>
+                            <span id="unattendedAssetsStat" class="font-bold text-orange-600">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Intrusions:</span>
+                            <span id="intrusionsStat" class="font-bold text-red-600">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Socket.IO connection
+        let socket = null;
+        let isConnected = false;
+
+        // Chart instances
+        let commUptimeChart = null;
+        let subswarmChart = null;
+
+        // Network graph
+        let svg, simulation, link, node, label;
+        let graphData = { nodes: [], edges: [] };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            initializeNetworkGraph();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('connectBtn').addEventListener('click', connect);
+            document.getElementById('disconnectBtn').addEventListener('click', disconnect);
+        }
+
+        function connect() {
+            if (isConnected) return;
+
+            socket = io('http://localhost:5000');
+
+            socket.on('connect', () => {
+                console.log('Connected to server');
+                isConnected = true;
+                updateConnectionStatus(true);
+                socket.emit('start_broadcast');
+            });
+
+            socket.on('disconnect', () => {
+                console.log('Disconnected from server');
+                isConnected = false;
+                updateConnectionStatus(false);
+            });
+
+            socket.on('telemetry_update', (data) => {
+                updateTelemetry(data);
+            });
+
+            socket.on('network_graph_update', (data) => {
+                updateNetworkGraph(data);
+            });
+        }
+
+        function disconnect() {
+            if (socket) {
+                socket.emit('stop_broadcast');
+                socket.disconnect();
+                socket = null;
+                isConnected = false;
+                updateConnectionStatus(false);
+            }
+        }
+
+        function updateConnectionStatus(connected) {
+            const statusEl = document.getElementById('connectionStatus');
+            const connectBtn = document.getElementById('connectBtn');
+            const disconnectBtn = document.getElementById('disconnectBtn');
+
+            if (connected) {
+                statusEl.innerHTML = '<span class="inline-block w-3 h-3 rounded-full bg-green-500 mr-2"></span><span class="text-green-600 font-semibold">Connected</span>';
+                connectBtn.disabled = true;
+                disconnectBtn.disabled = false;
+            } else {
+                statusEl.innerHTML = '<span class="inline-block w-3 h-3 rounded-full bg-gray-400 mr-2"></span><span class="text-gray-600">Disconnected</span>';
+                connectBtn.disabled = false;
+                disconnectBtn.disabled = true;
+            }
+        }
+
+        function initializeCharts() {
+            // Communication Uptime Chart
+            const commCtx = document.getElementById('commUptimeChart').getContext('2d');
+            commUptimeChart = new Chart(commCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Uptime %',
+                        data: [],
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+
+            // Subswarm Count Chart
+            const subswarmCtx = document.getElementById('subswarmChart').getContext('2d');
+            subswarmChart = new Chart(subswarmCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Subswarms',
+                        data: [],
+                        borderColor: 'rgb(139, 92, 246)',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function initializeNetworkGraph() {
+            svg = d3.select("#networkGraph");
+            const width = svg.node().getBoundingClientRect().width;
+            const height = 500;
+
+            simulation = d3.forceSimulation()
+                .force("link", d3.forceLink().id(d => d.id).distance(100))
+                .force("charge", d3.forceManyBody().strength(-300))
+                .force("center", d3.forceCenter(width / 2, height / 2))
+                .force("collision", d3.forceCollide().radius(30));
+
+            link = svg.append("g").selectAll("line");
+            node = svg.append("g").selectAll("circle");
+            label = svg.append("g").selectAll("text");
+        }
+
+        function updateNetworkGraph(data) {
+            if (!data || !data.nodes) return;
+
+            graphData = data;
+            const width = svg.node().getBoundingClientRect().width;
+            const height = 500;
+
+            // Update links
+            link = link.data(data.edges, d => `${d.source}-${d.target}`);
+            link.exit().remove();
+            link = link.enter()
+                .append("line")
+                .attr("class", "link")
+                .attr("stroke-width", d => Math.max(1, d.signal_strength * 3))
+                .merge(link);
+
+            // Update nodes
+            node = node.data(data.nodes, d => d.id);
+            node.exit().remove();
+            const nodeEnter = node.enter()
+                .append("circle")
+                .attr("class", d => `node node-${d.type}`)
+                .attr("r", 12)
+                .call(d3.drag()
+                    .on("start", dragstarted)
+                    .on("drag", dragged)
+                    .on("end", dragended));
+            
+            node = nodeEnter.merge(node);
+
+            // Update labels
+            label = label.data(data.nodes, d => d.id);
+            label.exit().remove();
+            const labelEnter = label.enter()
+                .append("text")
+                .attr("text-anchor", "middle")
+                .attr("dy", -15)
+                .attr("font-size", "12px")
+                .attr("font-weight", "bold")
+                .text(d => `D${d.id}`);
+            
+            label = labelEnter.merge(label);
+
+            // Update simulation
+            simulation.nodes(data.nodes);
+            simulation.force("link").links(data.edges);
+            simulation.alpha(0.3).restart();
+
+            simulation.on("tick", () => {
+                link
+                    .attr("x1", d => d.source.x)
+                    .attr("y1", d => d.source.y)
+                    .attr("x2", d => d.target.x)
+                    .attr("y2", d => d.target.y);
+
+                node
+                    .attr("cx", d => d.x)
+                    .attr("cy", d => d.y);
+
+                label
+                    .attr("x", d => d.x)
+                    .attr("y", d => d.y);
+            });
+        }
+
+        function dragstarted(event, d) {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+        }
+
+        function dragged(event, d) {
+            d.fx = event.x;
+            d.fy = event.y;
+        }
+
+        function dragended(event, d) {
+            if (!event.active) simulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+        }
+
+        function updateTelemetry(data) {
+            // Update charts
+            const timestamp = new Date(data.timestamp * 1000).toLocaleTimeString();
+            
+            if (data.comm_stats) {
+                updateChart(commUptimeChart, timestamp, data.comm_stats.uptime_percent);
+                
+                // Update comm stats
+                document.getElementById('activeLinksStat').textContent = data.comm_stats.active_links || '-';
+                document.getElementById('failedLinksStat').textContent = data.comm_stats.failed_links || '-';
+                document.getElementById('uptimeStat').textContent = (data.comm_stats.uptime_percent || 0).toFixed(1) + '%';
+                document.getElementById('latencyStat').textContent = (data.comm_stats.avg_latency_ms || 0).toFixed(1) + 'ms';
+            }
+
+            if (data.subswarm_stats) {
+                updateChart(subswarmChart, timestamp, data.subswarm_stats.num_subswarms);
+                
+                // Update subswarm stats
+                document.getElementById('subswarmCountStat').textContent = data.subswarm_stats.num_subswarms || '-';
+                document.getElementById('avgSubswarmSizeStat').textContent = (data.subswarm_stats.avg_subswarm_size || 0).toFixed(1);
+                document.getElementById('largestSubswarmStat').textContent = data.subswarm_stats.largest_subswarm_size || '-';
+                document.getElementById('totalMergesStat').textContent = data.subswarm_stats.total_merges || '0';
+                document.getElementById('totalSplitsStat').textContent = data.subswarm_stats.total_splits || '0';
+            }
+
+            if (data.asset_stats) {
+                document.getElementById('totalAssetsStat').textContent = data.asset_stats.total_assets || '0';
+                document.getElementById('unattendedAssetsStat').textContent = data.asset_stats.unattended_assets || '0';
+                document.getElementById('intrusionsStat').textContent = data.asset_stats.total_intrusions || '0';
+            }
+
+            // Update drone list
+            if (data.drones) {
+                updateDroneList(data.drones);
+            }
+        }
+
+        function updateChart(chart, label, value) {
+            if (chart.data.labels.length > 20) {
+                chart.data.labels.shift();
+                chart.data.datasets[0].data.shift();
+            }
+            chart.data.labels.push(label);
+            chart.data.datasets[0].data.push(value);
+            chart.update('none');
+        }
+
+        function updateDroneList(drones) {
+            const listEl = document.getElementById('droneList');
+            listEl.innerHTML = drones.map(drone => `
+                <div class="p-3 border border-gray-200 rounded-lg ${drone.type === 'friendly' ? 'bg-green-50' : 'bg-red-50'}">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold">Drone ${drone.id}</span>
+                        <span class="text-xs px-2 py-1 rounded ${drone.type === 'friendly' ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800'}">${drone.type.toUpperCase()}</span>
+                    </div>
+                    <div class="text-xs text-gray-600 mt-1">
+                        Pos: [${drone.position.map(p => p.toFixed(1)).join(', ')}]
+                    </div>
+                    ${drone.battery_percent !== undefined ? `
+                        <div class="text-xs mt-1">
+                            <span class="text-gray-600">Battery:</span>
+                            <span class="font-semibold ${drone.battery_percent < 20 ? 'text-red-600' : 'text-green-600'}">${drone.battery_percent.toFixed(0)}%</span>
+                        </div>
+                    ` : ''}
+                    ${drone.subswarm_id !== null && drone.subswarm_id !== undefined ? `
+                        <div class="text-xs mt-1">
+                            <span class="subswarm-badge bg-indigo-200 text-indigo-800">Subswarm ${drone.subswarm_id}</span>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

@@ -1,6 +1,19 @@
 # Drone Swarm Simulation System
 
-A comprehensive drone swarm simulation system with support for friendly/hostile drones, RL agent integration, video streaming, and REST API control.
+A comprehensive drone swarm simulation system with support for friendly/hostile drones, RL agent integration, video streaming, REST API control, **communication network modeling, subswarm detection, and real-time visualization**.
+
+## 🆕 Enhanced Features (New!)
+
+- **Communication Model**: Realistic link failures, latency, bandwidth constraints
+- **Network Graph**: NetworkX-based topology with live D3.js visualization
+- **Subswarm Detection**: Automatic detection and merge/split handling
+- **Ground Assets**: Protected zones with intrusion detection
+- **Extended Parameters**: Rich per-agent physics, sensors, energy, AI
+- **Real-time Dashboard**: SocketIO-powered web interface
+- **Monte-Carlo Harness**: Parameter sweeps and statistical analysis
+- **Enhanced Logging**: JSONL timestep logs, event tracking, CSV export
+
+👉 **See [Enhanced Features Guide](docs/ENHANCED_FEATURES.md) for details**
 
 ## Quick Start
 
@@ -11,17 +24,20 @@ pip install -r requirements.txt
 # Optional: Install as editable package (recommended)
 pip install -e .
 
-# Run simulation with GUI
+# Run original simulation
 python simulate.py --gui
-
-# Run with test scenario
 python simulate.py --scenario hostile_patrol
 
-# Run with config file
-python simulate.py --config config/config_new.json
+# Run ENHANCED simulation with network features
+python simulate_enhanced.py --scenario config/scenarios/static_base_defense.json
+
+# Run Monte-Carlo parameter sweep (50 runs)
+python simulate_enhanced.py --scenario config/scenarios/comm_partition_test.json --runs 50 --outdir results/
 ```
 
 Open web interface at: **http://localhost:5000**
+- Original dashboard: `drone_control_new.html`
+- **Enhanced dashboard**: `drone_control_enhanced.html` (with network graph!)
 
 ## Features
 
@@ -33,41 +49,65 @@ Open web interface at: **http://localhost:5000**
 - ✅ **Test Scenarios** - Predefined scenarios for testing
 - ✅ **Web GUI** - Modern, responsive web interface
 - ✅ **MuJoCo Physics** - High-fidelity physics simulation
+- 🆕 **Communication Network** - Realistic failures, latency, bandwidth
+- 🆕 **Subswarm Detection** - Automatic partition and merge handling
+- 🆕 **Network Visualization** - Live D3.js force-directed graph
+- 🆕 **Ground Assets** - Protected zones with intrusion detection
+- 🆕 **Monte-Carlo Harness** - Parameter sweeps and analysis
 
 ## Project Structure
 
 ```
 simulations/
-├── simulate.py              # Main simulation script
-├── requirements.txt         # Python dependencies
+├── simulate.py                  # Original simulation script
+├── simulate_enhanced.py         # 🆕 Enhanced simulation with network features
+├── requirements.txt             # Python dependencies
 │
-├── src/                     # Core modules
-│   ├── drone_types.py       # Drone classes and types
-│   ├── api_server.py        # REST API server
-│   ├── rl_agent.py          # RL agent interface
-│   ├── video_client.py      # Video stream access
-│   └── test_scenarios.py    # Test scenarios
+├── src/                         # Core modules
+│   ├── drone_types.py           # Drone classes and types
+│   ├── api_server.py            # REST API server
+│   ├── api_server_enhanced.py   # 🆕 Enhanced API with SocketIO
+│   ├── rl_agent.py              # RL agent interface
+│   ├── ground_assets.py         # 🆕 Ground assets manager
+│   ├── logging_metrics.py       # 🆕 Enhanced logging
+│   │
+│   ├── comm/                    # 🆕 Communication module
+│   │   ├── comm_model.py        # Communication failures
+│   │   ├── network_graph.py     # NetworkX graph manager
+│   │   └── subswarm_manager.py  # Subswarm detection
+│   │
+│   ├── agents/                  # 🆕 Extended agent parameters
+│   │   └── extended_drone.py    # Rich parameterization
+│   │
+│   └── tools/                   # 🆕 Analysis tools
+│       ├── monte_carlo.py       # Monte-Carlo runner
+│       └── aggregate_metrics.py # Metrics aggregation
 │
-├── examples/                # Example scripts
+├── examples/                    # Example scripts
 │   ├── example_api_control.py
 │   ├── example_rl_agent.py
 │   └── example_video_rl.py
 │
-├── config/                  # Configuration files
-│   ├── config_new.json      # Main config
-│   └── test_scenario.json   # Scenario config
+├── config/                      # Configuration files
+│   ├── config_new.json          # Main config
+│   ├── agents.json              # 🆕 Agent profiles
+│   ├── comm_events.json         # 🆕 Comm failure events
+│   └── scenarios/               # 🆕 Scenario configs
+│       ├── static_base_defense.json
+│       ├── comm_partition_test.json
+│       └── swarm_patrol.json
 │
-├── web/                     # Web interface
-│   └── drone_control_new.html
+├── web/                         # Web interface
+│   ├── drone_control_new.html
+│   └── drone_control_enhanced.html  # 🆕 Enhanced dashboard
 │
-├── docs/                    # Documentation
+├── docs/                        # Documentation
 │   ├── QUICKSTART.md
-│   ├── README_REFACTORED.md
-│   ├── VIDEO_ACCESS_GUIDE.md
-│   ├── CHANGES_SUMMARY.md
-│   └── MIGRATION_GUIDE.md
+│   ├── ENHANCED_FEATURES.md     # 🆕 Enhanced features guide
+│   ├── TROUBLESHOOTING_ENHANCED.md  # 🆕 Troubleshooting
+│   └── [other docs...]
 │
-└── description/             # MuJoCo scene files
+└── description/                 # MuJoCo scene files
     ├── scene.xml
     └── assets/
 ```
@@ -186,11 +226,17 @@ python examples/example_api_control.py
 
 ## Documentation
 
+### Core Documentation
 - **[Quick Start Guide](docs/QUICKSTART.md)** - Get started quickly
 - **[Full Documentation](docs/README_REFACTORED.md)** - Complete system docs
 - **[Video Access Guide](docs/VIDEO_ACCESS_GUIDE.md)** - Video streaming for RL
 - **[Changes Summary](docs/CHANGES_SUMMARY.md)** - What's new
 - **[Migration Guide](docs/MIGRATION_GUIDE.md)** - Upgrade from old version
+
+### Enhanced Features Documentation 🆕
+- **[Enhanced Features Guide](docs/ENHANCED_FEATURES.md)** - Complete guide to new features
+- **[Troubleshooting Enhanced](docs/TROUBLESHOOTING_ENHANCED.md)** - Debug enhanced features
+- **[Quick Reference](docs/QUICK_REFERENCE.md)** - Command reference
 
 ## Configuration
 

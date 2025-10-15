@@ -1,0 +1,108 @@
+{
+  "scenario_name": "swarm_patrol",
+  "description": "Large swarm patrol with dynamic communication failures (compact view)",
+  "duration": 180.0,
+  "drones": [
+    {
+      "id": 0,
+      "type": "friendly",
+      "profile": "surveillance",
+      "position": [0.0, 0.0, 2.0],
+      "camera_params": [90.0, -90.0, 0.0, 0.0],
+      "max_velocity": 2.0
+    },
+    {
+      "id": 1,
+      "type": "friendly",
+      "profile": "scout",
+      "position": [4.0, 0.0, 1.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 3.0
+    },
+    {
+      "id": 2,
+      "type": "friendly",
+      "profile": "scout",
+      "position": [0.0, 4.0, 1.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 3.0
+    },
+    {
+      "id": 3,
+      "type": "friendly",
+      "profile": "scout",
+      "position": [-4.0, 0.0, 1.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 3.0
+    },
+    {
+      "id": 4,
+      "type": "friendly",
+      "profile": "scout",
+      "position": [0.0, -4.0, 1.0],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 3.0
+    },
+    {
+      "id": 5,
+      "type": "hostile",
+      "profile": "scout",
+      "position": [3.0, 3.0, 0.8],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 2.5
+    },
+    {
+      "id": 6,
+      "type": "hostile",
+      "profile": "scout",
+      "position": [-3.0, 3.0, 0.8],
+      "camera_params": [60.0, 0.0, 0.0, 0.0],
+      "max_velocity": 2.5
+    }
+  ],
+  "ground_assets": [
+    {
+      "asset_id": "central_hq",
+      "type": "HQ",
+      "position": [0.0, 0.0, 0.0],
+      "box_size": [4.0, 4.0, 2.0],
+      "protected_radius": 20.0,
+      "color": [0.2, 0.6, 0.9, 0.6]
+    },
+    {
+      "asset_id": "waypoint_north",
+      "type": "waypoint",
+      "position": [0.0, 2.0, 0.0],
+      "box_size": [2.0, 2.0, 1.0],
+      "protected_radius": 10.0,
+      "color": [0.9, 0.6, 0.2, 0.4]
+    },
+    {
+      "asset_id": "waypoint_south",
+      "type": "waypoint",
+      "position": [0.0, -1.0, 0.0],
+      "box_size": [2.0, 2.0, 1.0],
+      "protected_radius": 10.0,
+      "color": [0.9, 0.6, 0.2, 0.4]
+    }
+  ],
+  "communication": {
+    "max_comm_range": 30.0,
+    "failure_prob_per_second": 0.015,
+    "failure_duration_mean": 8.0,
+    "failure_duration_std": 3.0,
+    "comm_latency_mean": 12.0,
+    "comm_latency_std": 4.0
+  },
+  "comm_events": [
+    {
+      "start_time": 60.0,
+      "duration": 20.0,
+      "failure_type": "spatial",
+      "affected_drones": [0],
+      "spread_radius": 12.0,
+      "failure_percent": 0.5,
+      "description": "Spatial interference around central HQ"
+    }
+  ]
+}
